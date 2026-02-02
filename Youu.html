@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For U💗</title>
+    <style>
+        /* General Page Styling */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(180deg, #ffe6e9 0%, #ffc0cb 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden; /* Prevents scrollbars when button moves */
+            text-align: center;
+        }
+
+        /* Background Heart Decorations */
+        .bg-heart {
+            position: absolute;
+            color: rgba(255, 105, 180, 0.3);
+            font-size: 2rem;
+            z-index: -1;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Main Content Styling */
+        h1 {
+            color: #d6334d;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .name {
+            color: #ff3366;
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .sub-text {
+            color: #c92a42;
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+        }
+
+        /* Button Container */
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            position: relative; /* Needed for absolute positioning context if wanted */
+        }
+
+        /* Button Styling */
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        #yesBtn {
+            background: linear-gradient(to right, #ff4d6d, #ff758f);
+            color: white;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(255, 77, 109, 0.4);
+        }
+
+        #noBtn {
+            background: white;
+            color: #333;
+        }
+
+        /* Quote Styling */
+        .quote {
+            margin-top: 50px;
+            color: #d6334d;
+            font-style: italic;
+            font-size: 1.1rem;
+            max-width: 100%;
+            line-height: 1.5;
+        }
+
+        /* Watermark Styling */
+        .watermark {
+            position: fixed;
+            bottom: 15px;
+            font-size: 0.8rem;
+            color: #888;
+            opacity: 0.7;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-heart" style="top: 10%; left: 10%;">❤️</div>
+    <div class="bg-heart" style="top: 20%; right: 20%; font-size: 3rem;">🩷</div>
+    <div class="bg-heart" style="bottom: 30%; left: 15%;">💖</div>
+    <div class="bg-heart" style="top: 50%; right: 10%;">💕</div>
+    <div class="bg-heart" style="bottom: 10%; right: 30%;">💗</div>
+
+    <div class="container">
+        <h1>
+            <span class="name">❤️ Nitin ❤️</span>
+            Will you be my<br>Valentine? 💖
+        </h1>
+
+        <div class="buttons">
+            <button id="yesBtn">Yes! 💕</button>
+            <button id="noBtn">No(but why🥺)</button>
+        </div>
+
+        <p class="quote">"Can you flex your body 😋"</p>
+    </div>
+
+    <div class="watermark">made by sxank 4 u ✌️😋😝</div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+
+        // Logic for the 'Yes' button
+        yesBtn.addEventListener('click', () => {
+            // REPLACE THIS LINK with the page you want to go to
+            // Example: a YouTube song, a google photos album, or a 'Success' page.
+            window.location.href = "https://share.google/pSErLa32xNXgYhCRE"; 
+            
+            // If you want to just show a message instead of redirecting, uncomment below:
+            // alert("Yay! I love you! ❤️");
+        });
+
+        // Logic for the 'No' button
+        function moveButton() {
+            // Get viewport dimensions
+            const maxWidth = window.innerWidth - noBtn.offsetWidth;
+            const maxHeight = window.innerHeight - noBtn.offsetHeight;
+
+            // Generate random positions
+            const randomX = Math.floor(Math.random() * maxWidth);
+            const randomY = Math.floor(Math.random() * maxHeight);
+
+            // Apply new position
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Move on mouse over (Desktop)
+        noBtn.addEventListener('mouseover', moveButton);
+        
+        // Move on touch start (Mobile) - makes it jump before they can tap
+        noBtn.addEventListener('touchstart', moveButton);
+
+    </script>
+</body>
+</html>
